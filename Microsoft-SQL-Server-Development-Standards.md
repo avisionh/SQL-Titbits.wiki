@@ -15,21 +15,37 @@ The table below enlists some basic SQL Objects along with the convention to be f
 **Object Type | Convention | Example**
 
 Schema | Pascal Case | Staging 
+
 Table | Pascal Case | [*<schema_name>*].Customer
+
 View | Pascal Case | [*<schema_name>*].vw_CustomerDetails
+
 Stored Procedure | Pascal Case | [*<schema_name>*].spr_InsertCustomerDetails
+
 Function | Pascal Case | [*<schema_name>*].fn_SplitString
+
 Trigger | Pascal Case | Prefix the name with trg
+
 Primary Key/Index |Pascal Case | Prefix the name with PK_
+
 Index | Pascal Case | Prefix the name with IX_
+
 Unique Key/Index | Pascal Case | Prefix the name with UK_
+
 Foreign Key | Pascal Case | Prefix the name with FK_
+
 Default Constraint | Pascal Case | Prefix the name with DF_
+
 Check Constraint | Pascal Case | Prefix the name with CK_
+
 User Defined Type | Pascal Case | Prefix the name with udt_
+
 Columns |Pascal Case | *e.g. FirstName, LastName, Salary*
+
 Variables | Pascal Case	| Prefix the name with @CustomerId
+
 Parameter | Camel Case | This makes it different to variable *e.g. customerId*
+
 SQL Keywords | Upper Case | Always upper case *e.g. SELECT, FROM, HAVING, GROUP BY*
 
 # SQL Objects Naming Conventions Detail
@@ -47,7 +63,7 @@ SQL Table Naming
 -	Try not to use underscores instead use Pascal casing
 -	Try not to use spaces in the name e.g. dbo.[This is Customer Table]
 Example:
-USE [RATData_Public]
+`USE [*<database_name>*]
 GO
 
 SET ANSI_NULLS ON
@@ -59,27 +75,24 @@ GO
 SET ANSI_PADDING ON
 GO
 
-CREATE TABLE [dim].[Collection](
-	[CollectionCode] [int] IDENTITY(1,1) NOT NULL,
-	[CollectionDescription] [varchar](255) NULL,
-	[FailureThreshold] [decimal](6, 2) NULL,
-	[IsActive] [bit] NULL,
+CREATE TABLE [*<schema_name>*].[*<table_name>*](
+	[*<unique_identifier>*] [int] IDENTITY(1,1) NOT NULL,
+	[*<description_field>*] [varchar](255) NULL,
+	[*<value_field>*] [decimal](6, 2) NULL,
 	[CreatedOn] [date] NULL,
 	[CreatedBy] [varchar](255) NULL,
 	[ModifiedOn] [date] NULL,
 	[ModifiedBy] [varchar](255) NULL,
-	[Remarks] [varchar](255) NULL,
-	[OverrideGroup] [varchar](50) NULL,
- CONSTRAINT [PK_Collection] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_*<unique_identifier>*] PRIMARY KEY CLUSTERED 
 (
-	[CollectionCode] ASC
+	[*<unique_identifier>*] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 
 GO
 
 SET ANSI_PADDING OFF
-GO
+GO`
 
 SQL View Naming 
 -	Try to use Pascal casing
