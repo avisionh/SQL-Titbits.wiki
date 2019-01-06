@@ -104,7 +104,8 @@ GO`
 -	Try not to use spaces in the name
 -	Try to include comment block describing the view
 
-`Example:`
+Example:
+
 `----------------------------------------------------------------------------------------------`
 `-- Script Name:		[*<schema_name>*].[vw_*<view_name>*]`
 `-- Description:		Description of the View, including what it does and its purpose.`
@@ -143,6 +144,7 @@ By removing this extra overhead from the network it can greatly improve overall 
 If you still need to get the number of rows affected by the T-SQL statement that is executing you can still use the @@ROWCOUNT option. By issuing a SET NOCOUNT ON this function (@@ROWCOUNT) still works and can still be used in your stored procedures to identify how many rows were affected by the statement.
 
 Example:
+
 `-------------------------------------------------------------------------------------`
 `-- Script Name:		dbo.spr_*<stored_proc_name>*`
 `-- Description:		Description of stored procedure including what it does.`
@@ -184,6 +186,7 @@ Example:
 -	Try to include comment block describing the function
 
 Example:
+
 `-------------------------------------------------------------------------------------`
 `-- Script Name:	dbo.fn_GetLookupValue`
 `-- Description:	Function to return lookup value for the given indicator`
@@ -249,6 +252,7 @@ Example:
 -	Try not to use spaces in the name
 
 Example:
+
 `CONSTRAINT [PK_Collection] PRIMARY KEY CLUSTERED` 
 `(`
 	`[CollectionCode] ASC`
@@ -266,6 +270,7 @@ Example:
 -	Try not to use abbreviations
 
 Example:
+
 `ALTER TABLE [dim].[AppliedCollection]  WITH CHECK ADD  CONSTRAINT [FK_AC_CollectionCode] FOREIGN KEY([CollectionCode])
 REFERENCES [dim].[Collection] ([CollectionCode])`
 `GO`
@@ -277,6 +282,7 @@ You can access user-defined type (UDT) functionality in Microsoft SQL Server fro
 -	Try not to use abbreviations
 
 Example:
+
 `USE [<*database_name*>]`
 `GO`
 `CREATE TYPE [dbo].[RiskScore] AS TABLE(`
@@ -304,6 +310,7 @@ Example:
 -	Try not to use SQL Keywords e.g. Year, Count 
 
 Example:
+
 `CREATE TABLE [dim].[AppliedCollection](`
 	`[ProviderGroupCode] [int] NOT NULL,`
 	`[DataCollectionCode] [int] NOT NULL,`
@@ -328,6 +335,7 @@ Example:
 -	Try not to use under scores
 
 Example:
+
 `DECLARE @VariableCode INT`
 `DECLARE @ReferenceYear INT`
 `DECLARE @CurrentYear INT`
@@ -339,6 +347,7 @@ Example:
 -	Try not to use under scores
 
 Example:
+
 `CREATE PROCEDURE [dbo].[spr_PersistFactIndicatorOutput]`
 `(`
 	`@RiskScore RiskScore READONLY,`
@@ -348,9 +357,11 @@ Example:
 
 # SQL Keywords
 The following are SQL reserved words that we should avoid using within the object names:
-ADD	BETWEEN	CLUSTERED	CONVERT	DBCC
-ALL	BREAK	COALESCE	CREATE	DEALLOCATE
-ALTER	BROWSE	COLLATE	CROSS	DECLARE
+ADD	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BETWEEN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLUSTERED	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CONVERT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DBCC
+
+ALL	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BREAK	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COALESCE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CREATE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DEALLOCATE
+
+ALTER	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BROWSE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COLLATE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CROSS	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DECLARE
 AND	BULK	COLUMN	CURRENT	DEFAULT
 ANY	BY	COMMIT	CURRENT_DATE	DELETE
 AS	CASCADE	COMPUTE	CURRENT_TIME	DENY
