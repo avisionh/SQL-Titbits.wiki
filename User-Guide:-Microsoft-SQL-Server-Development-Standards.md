@@ -79,16 +79,16 @@ GO`
 `GO`
 
 `CREATE TABLE [*<schema_name>*].[*<table_name>*](`
-	`[*<unique_identifier>*] [int] IDENTITY(1,1) NOT NULL,`
-	`[*<description_field>*] [varchar](255) NULL,`
-	`[*<value_field>*] [decimal](6, 2) NULL,`
-	`[CreatedOn] [date] NULL,`
-	`[CreatedBy] [varchar](255) NULL,`
-	`[ModifiedOn] [date] NULL,`
-	`[ModifiedBy] [varchar](255) NULL,`
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<unique_identifier>*] [int] IDENTITY(1,1) NOT NULL,`
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<description_field>*] [varchar](255) NULL,`
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<value_field>*] [decimal](6, 2) NULL,`
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[CreatedOn] [date] NULL,`
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[CreatedBy] [varchar](255) NULL,`
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[ModifiedOn] [date] NULL,`
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[ModifiedBy] [varchar](255) NULL,`
  `CONSTRAINT [PK_*<unique_identifier>*] PRIMARY KEY CLUSTERED` 
 `(`
-	`[*<unique_identifier>*] ASC`
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<unique_identifier>*] ASC`
 `)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]`
 `) ON [PRIMARY]`
 
