@@ -67,34 +67,51 @@ SQL Keywords | Upper Case | Always upper case *e.g. SELECT, FROM, HAVING, GROUP 
 Example:
 
 `USE [*<database_name>*]`
+
 `GO`
 
 `SET ANSI_NULLS ON
+
 GO`
 
 `SET QUOTED_IDENTIFIER ON`
+
 `GO`
 
 `SET ANSI_PADDING ON`
+
 `GO`
 
 `CREATE TABLE [*<schema_name>*].[*<table_name>*](`
+
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<unique_identifier>*] [int] IDENTITY(1,1) NOT NULL,`
+
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<description_field>*] [varchar](255) NULL,`
+
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<value_field>*] [decimal](6, 2) NULL,`
+
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[CreatedOn] [date] NULL,`
+
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[CreatedBy] [varchar](255) NULL,`
+
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[ModifiedOn] [date] NULL,`
+
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[ModifiedBy] [varchar](255) NULL,`
+
  `CONSTRAINT [PK_*<unique_identifier>*] PRIMARY KEY CLUSTERED` 
+
 `(`
+
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<unique_identifier>*] ASC`
+
 `)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]`
+
 `) ON [PRIMARY]`
 
 `GO`
 
 `SET ANSI_PADDING OFF`
+
 `GO`
 
 ## SQL View Naming 
@@ -107,10 +124,10 @@ GO`
 Example:
 
 `----------------------------------------------------------------------------------------------`
-`-- Script Name:		[*<schema_name>*].[vw_*<view_name>*]`
-`-- Description:		Description of the View, including what it does and its purpose.`
-`-- Author:			Avision Ho`
-`-- Creation Date:		06/01/2019`
+`-- Script Name:		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[*<schema_name>*].[vw_*<view_name>*]`
+`-- Description:		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description of the View, including what it does and its purpose.`
+`-- Author:			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Avision Ho`
+`-- Creation Date:		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;06/01/2019`
 `-----------------`
 `-- Change History`
 `-----------------`
@@ -357,57 +374,92 @@ Example:
 
 # SQL Keywords
 The following are SQL reserved words that we should avoid using within the object names:
+
 ADD	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BETWEEN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLUSTERED	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CONVERT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DBCC
 
 ALL	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BREAK	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COALESCE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CREATE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DEALLOCATE
 
 ALTER	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BROWSE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COLLATE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CROSS	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DECLARE
-AND	BULK	COLUMN	CURRENT	DEFAULT
+
+AND	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BULK	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COLUMN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CURRENT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DEFAULT
+
 ANY	BY	COMMIT	CURRENT_DATE	DELETE
+
 AS	CASCADE	COMPUTE	CURRENT_TIME	DENY
+
 ASC	CASE	CONSTRAINT	CURRENT_TIMESTAMP	DESC
+
 AUTHORIZATION	CHECK	CONTAINS	CURRENT_USER	DISK
+
 BACKUP	CHECKPOINT	CONTAINSTABLE	CURSOR	DISTINCT
+
 BEGIN	CLOSE	CONTINUE	DATABASE	DISTRIBUTED
 
+
 DOUBLE	EXISTS	FROM	IDENTITYCOL
+
 DROP	EXIT	FULL	IF
+
 DUMP	EXTERNAL	FUNCTION	IN
+
 ELSE	FETCH	GOTO	INDEX
+
 END	FILE	GRANT	INNER
+
 ERRLVL	FILLFACTOR	GROUP	INSERT
+
 ESCAPE	FOR	HAVING	INTERSECT
+
 EXCEPT	FOREIGN	HOLDLOCK	INTO
+
 EXEC	FREETEXT	IDENTITY	IS
+
 EXECUTE	FREETEXTTABLE	IDENTITY_INSERT	JOIN
 
+
 KEY	NOT	OPENROWSET	PRECISION	REFERENCES
+
 KILL	NULL	OPENXML	PRIMARY	REPLICATION
+
 LEFT	NULLIF	OPTION	PRINT	RESTORE
+
 LIKE	OF	OR	PROC	RESTRICT
+
 LINENO	OFF	ORDER	PROCEDURE	RETURN
+
 LOAD	OFFSETS	OUTER	PUBLIC	REVERT
+
 MERGE	ON	OVER	RAISERROR	REVOKE
+
 NATIONAL	OPEN	PERCENT	READ	RIGHT
+
 NOCHECK	OPENDATASOURCE	PIVOT	READTEXT	ROLLBACK
+
 NONCLUSTERED	OPENQUERY	PLAN	RECONFIGURE	ROWCOUNT
 
+
 ROWGUIDCOL	SET	TO	UNPIVOT
+
 RULE	SETUSER	TOP	UPDATE
+
 SAVE	SHUTDOWN	TRAN	UPDATETEXT
+
 SCHEMA	SOME	TRANSACTION	USE
+
 SECURITYAUDIT	STATISTICS	TRIGGER	USER
+
 SELECT	SYSTEM_USER	TRUNCATE	VALUES
+
 SEMANTICKEYPHRASETABLE	TABLE	TRY_CONVERT	VARYING
+
 SEMANTICSIMILARITYDETAILSTABLE	TABLESAMPLE	TSEQUAL	VIEW
+
 SEMANTICSIMILARITYTABLE	TEXTSIZE	UNION	WAITFOR
+
 SESSION_USER	THEN	UNIQUE	WHEN
 
-WHERE
-WHILE
-WITH
-WITHIN
-WRITETEXT
+
+WHERE  WHILE    WITH     WITHIN     WRITETEXT
 
 
 
