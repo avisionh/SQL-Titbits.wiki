@@ -86,23 +86,23 @@ Example:
 
     `[*<unique_identifier>*] [int] IDENTITY(1,1) NOT NULL,`
 
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<description_field>*] [varchar](255) NULL,`
+    `[*<description_field>*] [varchar](255) NULL,`
 
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<value_field>*] [decimal](6, 2) NULL,`
+    `[*<value_field>*] [decimal](6, 2) NULL,`
 
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[CreatedOn] [date] NULL,`
+    `[CreatedOn] [date] NULL,`
 
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[CreatedBy] [varchar](255) NULL,`
+    `[CreatedBy] [varchar](255) NULL,`
 
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[ModifiedOn] [date] NULL,`
+    `[ModifiedOn] [date] NULL,`
 
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[ModifiedBy] [varchar](255) NULL,`
+    `[ModifiedBy] [varchar](255) NULL,`
 
  `CONSTRAINT [PK_*<unique_identifier>*] PRIMARY KEY CLUSTERED` 
 
 `(`
 
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<unique_identifier>*] ASC`
+    `[*<unique_identifier>*] ASC`
 
 `)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]`
 
@@ -124,15 +124,25 @@ Example:
 Example:
 
 `----------------------------------------------------------------------------------------------`
-`-- Script Name:		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[*<schema_name>*].[vw_*<view_name>*]`
-`-- Description:		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description of the View, including what it does and its purpose.`
-`-- Author:			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Avision Ho`
-`-- Creation Date:		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;06/01/2019`
+
+`-- Script Name:    [*<schema_name>*].[vw_*<view_name>*]`
+
+`-- Description:    Description of the View, including what it does and its purpose.`
+
+`-- Author:    Avision Ho`
+
+`-- Creation Date:    06/01/2019`
+
 `-----------------`
+
 `-- Change History`
+
 `-----------------`
+
 `--S.No.		Date		Author			Change Description`
+
 `--0.1			06/01/2019	AH			Initial draft`
+
 `----------------------------------------------------------------------------------------------`
 
 `CREATE VIEW [*<schema_name>*].[vw_*<view_name>*]`
