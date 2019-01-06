@@ -49,14 +49,15 @@ Parameter | Camel Case | This makes it different to variable *e.g. customerId*
 SQL Keywords | Upper Case | Always upper case *e.g. SELECT, FROM, HAVING, GROUP BY*
 
 # SQL Objects Naming Conventions Detail
-SQL Schema Naming
+
+## SQL Schema Naming
 -	Try to name it so that it describes the purpose
 -	Try not to use SQL keywords as table names e.g. YEAR
 -	Try to use Pascal casing or Upper casing
 -	Try not to use abbreviations e.g. Cust.
 -	Try not to use underscores instead use Pascal casing
 
-SQL Table Naming 
+## SQL Table Naming 
 -	Try not to use SQL keywords as table names e.g. dbo.Year
 -	Try to use Pascal casing
 -	Try not to use abbreviations e.g. dbo.Sal, dbo.Cust
@@ -64,6 +65,7 @@ SQL Table Naming
 -	Try not to use spaces in the name e.g. dbo.[This is Customer Table]
 
 Example:
+
 `USE [*<database_name>*]`
 `GO`
 
@@ -95,38 +97,39 @@ GO`
 `SET ANSI_PADDING OFF`
 `GO`
 
-SQL View Naming 
+## SQL View Naming 
 -	Try to use Pascal casing
 -	Try not to use abbreviations e.g. dbo.vwSalDet, dbo.vwCustDtl
 -	Try not to use underscores instead use Pascal casing
 -	Try not to use spaces in the name
 -	Try to include comment block describing the view
-Example:
-----------------------------------------------------------------------------------------------
--- Script Name:		[dim].[vw_SponsorTrackerRating]
--- Description:		Sponsor Tracker Rating View
--- Author:			Raja Kamboj
--- Creation Date:		10/02/2015
------------------
--- Change History
------------------
---S.No.			Date		Author			Change Description
---0.1			10/02/2015	RK			Initial draft
-----------------------------------------------------------------------------------------------
 
-CREATE VIEW [dim].[vw_SponsorTrackerRating]
-AS
-SELECT 
-    [SponsorTrackerRatingCode]
-    ,[SponsorTrackerRatingDescription]
-    ,[IsActive]
-    ,[OrderBy]
-FROM 
-    [dim].[SponsorTrackerRating]
+`Example:`
+`----------------------------------------------------------------------------------------------`
+`-- Script Name:		[*<schema_name>*].[vw_*<view_name>*]`
+`-- Description:		Description of the View, including what it does and its purpose.`
+`-- Author:			Avision Ho`
+`-- Creation Date:		06/01/2019`
+`-----------------`
+`-- Change History`
+`-----------------`
+`--S.No.		Date		Author			Change Description`
+`--0.1			06/01/2019	AH			Initial draft`
+`----------------------------------------------------------------------------------------------`
+
+`CREATE VIEW [*<schema_name>*].[vw_*<view_name>*]`
+`AS`
+`SELECT` 
+    `[*<unique_identifier>*]`
+    `,[*<field_description>*]`
+    `,[IsActive]`
+
+`FROM` 
+    `[*<schema_name>*].[vw_*<view_name>*]`
 
 
 	
-SQL Stored Procedure Naming
+## SQL Stored Procedure Naming
 -	Try not to use sp_ in the name of the procedure
 -	Try to use Pascal casing
 -	Try not to use abbreviations e.g. dbo.uspSalDet, dbo.uspCustDtl
@@ -136,101 +139,106 @@ SQL Stored Procedure Naming
 -	Try to keep code logic simple in each stored procedure. Split the code into multiple procedures if need be
 -	Use NOCOUNT ON always. Sometimes even the simplest things can make a difference. One of these simple items that should be part of every stored procedure is SET NOCOUNT ON. This one line of code, put at the top of a stored procedure turns off the messages that SQL Server sends back to the client after each T-SQL statement is executed. This is performed for all SELECT, INSERT, UPDATE, and DELETE statements. Having this information is handy when you run a T-SQL statement in a query window, but when stored procedures are run there is no need for this information to be passed back to the client.
 By removing this extra overhead from the network it can greatly improve overall performance for your database and application.
+
 If you still need to get the number of rows affected by the T-SQL statement that is executing you can still use the @@ROWCOUNT option. By issuing a SET NOCOUNT ON this function (@@ROWCOUNT) still works and can still be used in your stored procedures to identify how many rows were affected by the statement.
+
 Example:
--------------------------------------------------------------------------------------
--- Script Name:		dbo.spr_GetOffsetLookup
--- Description:		Procedure to get offset lookup data
--- Author:			Raja Kamboj
--- Creation Date:		17/04/2015
------------------
--- Change History
------------------
---S.No.			Date		Author	Change Description
---0.1			17/04/2015	RK	Initial Draft
---0.2			02/06/2015	RK	Changed the table name (dbo to dim)
-------------------------------------------------------------------------------------
-CREATE Procedure [dbo].[spr_GetOffsetLookup]
-(
-	@IndicatorCode INT, @CurrentYear INT
-)
-AS
-BEGIN
-SET NOCOUNT ON;
-	SELECT 
-		CollectionCode,
-		IndicatorCode,
-		YearOffset,
-		OffsetValue,
-		(@CurrentYear + YearOffset) AS OffsetYear 
-	FROM 
-		dim.OffsetLookup oLook
-	WHERE 
-		oLook.IndicatorCode = @IndicatorCode
-END
+`-------------------------------------------------------------------------------------`
+`-- Script Name:		dbo.spr_*<stored_proc_name>*`
+`-- Description:		Description of stored procedure including what it does.`
+`-- Author:			Avision Ho`
+`-- Creation Date:		04/01/2019`
+`-----------------`
+`-- Change History`
+`-----------------`
+`--S.No.		Date		Author	Change Description`
+`--0.1			04/01/2019	AH	Initial Draft`
+`--0.2			06/01/2019	AH	Changed the schema name (dbo to dim)`
+`------------------------------------------------------------------------------------`
+`CREATE Procedure [dbo].[spr_*<schema_name>*]`
+`(`
+	`@VariableCode INT, 
+        `@CurrentYear INT`
+`)`
+`AS`
+`BEGIN`
+`SET NOCOUNT ON;`
+	`SELECT` 
+		`[<*unique_identifier>*],`
+		`[VariableCode],`
+		`[YearOffset],`
+		`[OffsetValue],`
+		`[OffsetYear] = (@CurrentYear + [YearOffset])` 
+	`FROM` 
+		`[dim].[OffsetLookup] AS oLook`
+	`WHERE` 
+		`oLook.[VariableCode] = @VariableCode`
+`END
 
 
-SQL Function Naming
+## SQL Function Naming
 -	Try to use Pascal casing
 -	Try not to use abbreviations e.g. dbo.fnSalDet, dbo.fnCustDtl
 -	Try not to use underscores instead use Pascal casing
 -	Try not to use spaces in the name
 -	Try to include comment block describing the function
+
 Example:
--------------------------------------------------------------------------------------
--- Script Name:		dbo.fn_GetLookupValue
--- Description:		Function to return lookup value for the given indicator 
--- Author:			Raja Kamboj
--- Creation Date:	10/11/2015
------------------
--- Change History
------------------
---S.No.			Date		Author			Change Description
+`-------------------------------------------------------------------------------------`
+`-- Script Name:	dbo.fn_GetLookupValue`
+`-- Description:	Function to return lookup value for the given indicator`
+`-- Author:		Avision Ho`
+`-- Creation Date:	06/01/2019`
+`-----------------`
+`-- Change History`
+`-----------------`
+`--S.No.	Date		Author			Change Description`
+`--0.1          06/01/2019      Avision Ho              Initial draft`
+------------------------------------------------------------------------------------`
 
-------------------------------------------------------------------------------------
-
-CREATE FUNCTION [dbo].[fn_GetLookupValue]
-(
-	@IndicatorCode INT,
-	@LookupCode DECIMAL(18,6) 
+`CREATE FUNCTION [dbo].[fn_GetLookupValue]`
+`(`
+	`@IndicatorCode INT,`
+	`@LookupCode DECIMAL(18,6)` 
 	
-)
-RETURNS VARCHAR(255)
-AS
-BEGIN
-    DECLARE @LookupValue VARCHAR(255)
+`)`
+`RETURNS VARCHAR(255)`
+`AS`
+`BEGIN`
+    `DECLARE @LookupValue VARCHAR(255)`
 
-SELECT 
-    @LookupValue = mLook.LookupValue 
-FROM 
-    dim.MasterLookup mLook 
-WHERE 
-    mLook.IndicatorCode = @IndicatorCode 
-    AND mLook.LookupCode = @LookupCode	
-    RETURN @LookupValue
-END
+`SELECT` 
+    `@LookupValue = mLook.LookupValue` 
+`FROM` 
+    `dim.MasterLookup mLook` 
+`WHERE` 
+    `mLook.IndicatorCode = @IndicatorCode` 
+    `AND mLook.LookupCode = @LookupCode`	
+    `RETURN @LookupValue`
+`END`
 
 
-SQL Trigger Naming
+## SQL Trigger Naming
 A trigger is a special kind of stored procedure that automatically executes when an event occurs in the database server. DML triggers execute when a user tries to modify data through a data manipulation language (DML) event. DML events are INSERT, UPDATE, or DELETE statements on a table or view. These triggers fire when any valid event is fired, regardless of whether or not any table rows are affected
 -	Try to use Pascal casing
 -	Try not to use abbreviations
 -	Try not to use underscores instead use Pascal casing
 -	Try not to use spaces in the name
+
 Example:
-CREATE TRIGGER RiskThresholdReminder  
-ON fact.RiskScores
-AFTER INSERT, UPDATE, DELETE   
-AS  
-   EXEC msdb.dbo.sp_send_dbmail  
-        @profile_name = 'FARA Administrator',  
-        @recipients = 'xxx@FARA.com',  
-        @body = 'Risk warning raised. Please review',  
-        @subject = 'Reminder';  
-GO  
 
+`CREATE TRIGGER DataReminder`  
+`ON [fact].[Data]`
+`AFTER INSERT, UPDATE, DELETE`   
+`AS`  
+   `EXEC msdb.dbo.sp_send_dbmail`  
+        `@profile_name = 'Database Administrator',`  
+        `@recipients = 'admin@database.com',`  
+        `@body = 'Data warning raised. Please review',`  
+        `@subject = 'Reminder';`  
+`GO`  
 
-SQL Primary Key/Unique Key/Default/Check Constraint/Index Naming
+## SQL Primary Key/Unique Key/Default/Check Constraint/Index Naming
 -	Try to use Pascal casing
 -	Try to prefix primary indices with PK_ 
 -	Try to prefix non-primary indices with IX_
@@ -239,99 +247,106 @@ SQL Primary Key/Unique Key/Default/Check Constraint/Index Naming
 -	Try to prefix check constraints with CK_
 -	Try to name indices after the columns that are used
 -	Try not to use spaces in the name
+
 Example:
-CONSTRAINT [PK_Collection] PRIMARY KEY CLUSTERED 
-(
-	[CollectionCode] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
+`CONSTRAINT [PK_Collection] PRIMARY KEY CLUSTERED` 
+`(`
+	`[CollectionCode] ASC`
+`)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]`
+`) ON [PRIMARY]`
 
-ALTER TABLE [dim].[Collection] ADD CONSTRAINT [DF_Collection_CreatedOn]  DEFAULT (getdate()) FOR [CreatedOn]
-GO
+`ALTER TABLE [dim].[Collection] ADD CONSTRAINT [DF_Collection_CreatedOn]  DEFAULT (getdate()) FOR [CreatedOn]`
+`GO`
 
-SQL Foreign Keys Naming
+## SQL Foreign Keys Naming
 -	Try to use Pascal casing
 -	Try to prefix foreign keys with FK_
 -	Try to name the foreign keys including the table and column name used
 -	Try not to use spaces in the name
 -	Try not to use abbreviations
-Example:
-ALTER TABLE [dim].[AppliedCollection]  WITH CHECK ADD  CONSTRAINT [FK_AC_CollectionCode] FOREIGN KEY([CollectionCode])
-REFERENCES [dim].[Collection] ([CollectionCode])
-GO
 
-SQL User Defined Type Naming
+Example:
+`ALTER TABLE [dim].[AppliedCollection]  WITH CHECK ADD  CONSTRAINT [FK_AC_CollectionCode] FOREIGN KEY([CollectionCode])
+REFERENCES [dim].[Collection] ([CollectionCode])`
+`GO`
+
+## SQL User Defined Type Naming
 You can access user-defined type (UDT) functionality in Microsoft SQL Server from the Transact-SQL language by using regular query syntax. UDTs can be used in the definition of database objects, as variables in Transact-SQL batches, in functions and stored procedures, and as arguments in functions and stored procedures.
 -	Try to use Pascal casing
 -	Try not to use spaces in the name
 -	Try not to use abbreviations
-Example:
-USE [RATData_Public]
-GO
-CREATE TYPE [dbo].[RATRiskScore] AS TABLE(
-	[ProviderCode] [int] NULL,
-	[CollectionCode] [int] NULL,
-	[IndicatorCode] [int] NULL,
-	[IsPublished] [bit] NULL,
-	[LoadEffectiveFrom] [datetime] NULL,
-	[DataApplicableFrom] [datetime] NULL,
-	[AcademicYear] [int] NULL,
-	[IndicatorValue] [decimal](18, 6) NULL,
-	[MajorRiskScore] [decimal](18, 4) NULL,
-	[MinorRiskScore] [decimal](18, 4) NULL,
-	[OperandField1Value] [decimal](18, 6) NULL,
-	[OperandField2Value] [decimal](18, 6) NULL,
-	[OperandField3Value] [decimal](18, 6) NULL
-)
-GO
 
-SQL Columns Naming
+Example:
+`USE [<*database_name*>]`
+`GO`
+`CREATE TYPE [dbo].[RiskScore] AS TABLE(`
+	`[ProviderCode] [int] NULL,`
+	`[CollectionCode] [int] NULL,`
+	`[VariableCode] [int] NULL,`
+	`[IsPublished] [bit] NULL,`
+	`[LoadEffectiveFrom] [datetime] NULL,`
+	`[DataApplicableFrom] [datetime] NULL,`
+	`[ReferenceYear] [int] NULL,`
+	`[VariableValue] [decimal](18, 6) NULL,`
+	`[MajorRiskScore] [decimal](18, 4) NULL,`
+	`[MinorRiskScore] [decimal](18, 4) NULL,`
+	`[OperandField1Value] [decimal](18, 6) NULL,`
+	`[OperandField2Value] [decimal](18, 6) NULL,`
+	`[OperandField3Value] [decimal](18, 6) NULL`
+`)`
+`GO`
+
+## SQL Columns Naming
 -	Try to use Pascal casing
 -	Try not to use spaces in the name
 -	Try not to use abbreviations
 -	Try not to use under scores
 -	Try not to use SQL Keywords e.g. Year, Count 
+
 Example:
-CREATE TABLE [dim].[AppliedCollection](
-	[ProviderGroupCode] [int] NOT NULL,
-	[CollectionCode] [int] NOT NULL,
-	[IsActive] [bit] NOT NULL,
-	[CreatedOn] [date] NULL,
-	[CreatedBy] [varchar](255) NULL,
-	[ModifiedOn] [date] NULL,
-	[ModifiedBy] [varchar](255) NULL,
-	[Remarks] [varchar](255) NULL,
- CONSTRAINT [PK_AppliedCollections_1] PRIMARY KEY CLUSTERED 
-(
-	[ProviderGroupCode] ASC,
-	[CollectionCode] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-GO
+`CREATE TABLE [dim].[AppliedCollection](`
+	`[ProviderGroupCode] [int] NOT NULL,`
+	`[DataCollectionCode] [int] NOT NULL,`
+	`[IsActive] [bit] NOT NULL,`
+	`[CreatedOn] [date] NULL,`
+	`[CreatedBy] [varchar](255) NULL,`
+	`[ModifiedOn] [date] NULL,`
+	`[ModifiedBy] [varchar](255) NULL,`
+	`[Remarks] [varchar](255) NULL,`
+ `CONSTRAINT [PK_AppliedCollections_1] PRIMARY KEY CLUSTERED` 
+`(`
+	`[ProviderGroupCode] ASC,`
+	`[DataCollectionCode] ASC`
+`)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]`
+`) ON [PRIMARY]`
+`GO`
 
-
-SQL Variables Naming
+## SQL Variables Naming
 -	Try to use Pascal casing
 -	Try not to use spaces in the name
 -	Try not to use abbreviations
 -	Try not to use under scores
-Example:
-DECLARE @IndicatorCode INT
-DECLARE @AcademicYear INT
-DECLARE @CurrentYear INT
 
-SQL Parameter Naming
+Example:
+`DECLARE @VariableCode INT`
+`DECLARE @ReferenceYear INT`
+`DECLARE @CurrentYear INT`
+
+## SQL Parameter Naming
 -	Try to use Pascal casing or camel casing
 -	Try not to use spaces in the name
 -	Try not to use abbreviations
 -	Try not to use under scores
-Example:
-CREATE PROCEDURE [dbo].[sprPersistRATFactIndicatorOutput]
-(
-	@RiskScore RATRiskScore READONLY, @IndicatorCode INT, @DataLoadedForYear INT
-)
 
-SQL Keywords
+Example:
+`CREATE PROCEDURE [dbo].[spr_PersistFactIndicatorOutput]`
+`(`
+	`@RiskScore RiskScore READONLY,`
+        `@VariableCode INT,`
+        `@DataLoadedForYear INT`
+`)`
+
+# SQL Keywords
 The following are SQL reserved words that we should avoid using within the object names:
 ADD	BETWEEN	CLUSTERED	CONVERT	DBCC
 ALL	BREAK	COALESCE	CREATE	DEALLOCATE
