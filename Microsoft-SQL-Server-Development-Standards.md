@@ -5,55 +5,33 @@ The document covers Structured Query Language (SQL) and SQL Server Integration S
 - Upper Case
     - This convention is used for SQL Keywords. *Example SELECT, FROM, WHERE, ORDER BY*
 - Pascal Casing
-    - This convention capitalises the very first character of each word. *Example: RiskScore, UserName, FirstName
-- Camel Casing*
+    - This convention capitalises the very first character of each word. *Example: RiskScore, UserName, FirstName*
+- Camel Casing
     - Camel case is the practice of writing compound words or phrases such that each word or abbreviation in the middle of the phrase begins with a capital letter, with no intervening spaces or punctuation. *Example: riskScores, username, firstName*
 
 # SQL Objects Naming Conventions Summary
 The table below enlists some basic SQL Objects along with the convention to be followed, illustrated with an example.  
 
-Object Type	Convention	Example
-Schema        Pascal Case or UpperCase	STAGING or Staging 
-Table
-Pascal Case	[Schema Name].Customer
-View
-Pascal Case	[Schema Name].vw_CustomerDetails
-Prefix the name with vw
+Object Type | Convention | Example
+Schema | Pascal Case | Staging 
+Table | Pascal Case | [*<schema_name>*].Customer
+View | Pascal Case | [*<schema_name>*].vw_CustomerDetails
+Stored Procedure | Pascal Case | [*<schema_name>*].spr_InsertCustomerDetails
+Function | Pascal Case | [*<schema_name>*].fn_SplitString
+Trigger | Pascal Case | Prefix the name with trg
+Primary Key/Index |Pascal Case | Prefix the name with PK_
+Index | Pascal Case | Prefix the name with IX_
+Unique Key/Index | Pascal Case | Prefix the name with UK_
+Foreign Key | Pascal Case | Prefix the name with FK_
+Default Constraint | Pascal Case | Prefix the name with DF_
+Check Constraint | Pascal Case | Prefix the name with CK_
+User Defined Type | Pascal Case | Prefix the name with udt_
+Columns |Pascal Case | *e.g. FirstName, LastName, Salary*
+Variables | Pascal Case	| Prefix the name with @CustomerId
+Parameter | Camel Case | This makes it different to variable *e.g. customerId*
+SQL Keywords | Upper Case | Always upper case *e.g. SELECT, FROM, HAVING, GROUP BY*
 
-Stored Procedure
-Pascal Case	[Schema Name].sprInsertCustomerDetails
-Or 
-[Schema Name].spr_InsertCustomerDetails
-Prefix the name with spr or usp
-Function
-Pascal Case	[Schema Name].fnSplitString
-Prefix the name with fn
-Trigger
-Pascal Case	Prefix the name with trg
-Primary Key/Index
-Pascal Case	Prefix the name with PK_
-Index
-Pascal Case	Prefix the name with IX_
-Unique Key/Index
-Pascal Case	Prefix the name with UK_
-Foreign Key
-Pascal Case	Prefix the name with FK_
-Default Constraint
-Pascal Case	Prefix the name with DF_
-Check Constraint
-Pascal Case	Prefix the name with CK_
-User Defined Type
-Pascal Case	Prefix the name with udt
-Columns
-Pascal Case	FirstName, LastName, Salary 
-Variables
-Pascal Case	Prefix the name with @CustomerId
-Parameter
-Camel Case	customerId – This makes it different to variable
-SQL Keywords
-Upper Case	Always upper case SELECT, FROM, HAVING, GROUP BY
-
-SQL Objects Naming Conventions Detail
+# SQL Objects Naming Conventions Detail
 SQL Schema Naming
 -	Try to name it so that it describes the purpose
 -	Try not to use SQL keywords as table names e.g. YEAR
