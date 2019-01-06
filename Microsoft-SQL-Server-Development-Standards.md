@@ -12,7 +12,8 @@ The document covers Structured Query Language (SQL) and SQL Server Integration S
 # SQL Objects Naming Conventions Summary
 The table below enlists some basic SQL Objects along with the convention to be followed, illustrated with an example.  
 
-Object Type | Convention | Example
+**Object Type | Convention | Example**
+
 Schema | Pascal Case | Staging 
 Table | Pascal Case | [*<schema_name>*].Customer
 View | Pascal Case | [*<schema_name>*].vw_CustomerDetails
