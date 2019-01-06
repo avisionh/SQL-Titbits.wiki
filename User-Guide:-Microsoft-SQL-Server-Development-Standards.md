@@ -66,7 +66,7 @@ SQL Keywords | Upper Case | Always upper case *e.g. SELECT, FROM, HAVING, GROUP 
 
 Example:
 
-`USE [*<database_name>*]`
+`USE [<database_name>]`
 
 `GO`
 
@@ -82,10 +82,9 @@ Example:
 
 `GO`
 
-`CREATE TABLE [*<schema_name>*].[*<table_name>*](`
+`CREATE TABLE [<schema_name>].[<table_name>](`
 
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-`[*<unique_identifier>*] [int] IDENTITY(1,1) NOT NULL,`
+    `[*<unique_identifier>*] [int] IDENTITY(1,1) NOT NULL,`
 
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`[*<description_field>*] [varchar](255) NULL,`
 
