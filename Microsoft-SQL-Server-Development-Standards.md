@@ -62,37 +62,38 @@ SQL Table Naming
 -	Try not to use abbreviations e.g. dbo.Sal, dbo.Cust
 -	Try not to use underscores instead use Pascal casing
 -	Try not to use spaces in the name e.g. dbo.[This is Customer Table]
+
 Example:
-`USE [*<database_name>*]
-GO
+`USE [*<database_name>*]`
+`GO`
 
-SET ANSI_NULLS ON
-GO
-
-SET QUOTED_IDENTIFIER ON
-GO
-
-SET ANSI_PADDING ON
-GO
-
-CREATE TABLE [*<schema_name>*].[*<table_name>*](
-	[*<unique_identifier>*] [int] IDENTITY(1,1) NOT NULL,
-	[*<description_field>*] [varchar](255) NULL,
-	[*<value_field>*] [decimal](6, 2) NULL,
-	[CreatedOn] [date] NULL,
-	[CreatedBy] [varchar](255) NULL,
-	[ModifiedOn] [date] NULL,
-	[ModifiedBy] [varchar](255) NULL,
- CONSTRAINT [PK_*<unique_identifier>*] PRIMARY KEY CLUSTERED 
-(
-	[*<unique_identifier>*] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-) ON [PRIMARY]
-
-GO
-
-SET ANSI_PADDING OFF
+`SET ANSI_NULLS ON
 GO`
+
+`SET QUOTED_IDENTIFIER ON`
+`GO`
+
+`SET ANSI_PADDING ON`
+`GO`
+
+`CREATE TABLE [*<schema_name>*].[*<table_name>*](`
+	`[*<unique_identifier>*] [int] IDENTITY(1,1) NOT NULL,`
+	`[*<description_field>*] [varchar](255) NULL,`
+	`[*<value_field>*] [decimal](6, 2) NULL,`
+	`[CreatedOn] [date] NULL,`
+	`[CreatedBy] [varchar](255) NULL,`
+	`[ModifiedOn] [date] NULL,`
+	`[ModifiedBy] [varchar](255) NULL,`
+ `CONSTRAINT [PK_*<unique_identifier>*] PRIMARY KEY CLUSTERED` 
+`(`
+	`[*<unique_identifier>*] ASC`
+`)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]`
+`) ON [PRIMARY]`
+
+`GO`
+
+`SET ANSI_PADDING OFF`
+`GO`
 
 SQL View Naming 
 -	Try to use Pascal casing
