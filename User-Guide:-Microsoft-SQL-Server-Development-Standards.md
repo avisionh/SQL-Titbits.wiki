@@ -382,94 +382,8 @@ Example:
         `@DataLoadedForYear INT`
 `)`
 
-# SQL Keywords
-The following are SQL reserved words that we should avoid using within the object names:
-
-ADD	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BETWEEN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLUSTERED	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CONVERT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DBCC
-
-ALL	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BREAK	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COALESCE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CREATE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DEALLOCATE
-
-ALTER	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BROWSE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COLLATE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CROSS	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DECLARE
-
-AND	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BULK	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COLUMN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CURRENT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DEFAULT
-
-ANY	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BY	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COMMIT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CURRENT_DATE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DELETE
-
-AS	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CASCADE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COMPUTE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CURRENT_TIME	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DENY
-
-ASC	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CASE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CONSTRAINT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CURRENT_TIMESTAMP	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DESC
-
-AUTHORIZATION	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CHECK	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CONTAINS	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CURRENT_USER	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DISK
-
-BACKUP	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CHECKPOINT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CONTAINSTABLE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CURSOR	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DISTINCT
-
-BEGIN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLOSE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CONTINUE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DATABASE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DISTRIBUTED
-
-
-DOUBLE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXISTS	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IDENTITYCOL
-
-DROP	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXIT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FULL	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF
-
-DUMP	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXTERNAL	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FUNCTION	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IN
-
-ELSE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FETCH	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GOTO	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INDEX
-
-END	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FILE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GRANT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INNER
-
-ERRLVL	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FILLFACTOR	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GROUP	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INSERT
-
-ESCAPE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FOR	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HAVING	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INTERSECT
-
-EXCEPT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FOREIGN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HOLDLOCK	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INTO
-
-EXEC	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FREETEXT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IDENTITY	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IS
-
-EXECUTE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FREETEXTTABLE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IDENTITY_INSERT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JOIN
-
-
-KEY	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NOT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OPENROWSET	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PRECISION	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REFERENCES
-
-KILL	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NULL	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OPENXML	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PRIMARY	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REPLICATION
-
-LEFT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NULLIF	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OPTION	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PRINT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RESTORE
-
-LIKE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OF	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PROC	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RESTRICT
-
-LINENO	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OFF	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ORDER	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PROCEDURE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RETURN
-
-LOAD	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OFFSETS	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OUTER	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PUBLIC	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REVERT
-
-MERGE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ON	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OVER	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RAISERROR	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REVOKE
-
-NATIONAL	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OPEN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PERCENT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READ	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RIGHT
-
-NOCHECK	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OPENDATASOURCE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PIVOT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READTEXT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ROLLBACK
-
-NONCLUSTERED	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OPENQUERY	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PLAN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RECONFIGURE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ROWCOUNT
-
-
-ROWGUIDCOL	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SET	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TO	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UNPIVOT
-
-RULE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SETUSER	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TOP	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UPDATE
-
-SAVE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SHUTDOWN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TRAN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UPDATETEXT
-
-SCHEMA	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SOME	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TRANSACTION	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USE
-
-SECURITYAUDIT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;STATISTICS	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TRIGGER	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USER
-
-SELECT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SYSTEM_USER	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TRUNCATE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VALUES
-
-SEMANTICKEYPHRASETABLE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TABLE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TRY_CONVERT	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VARYING
-
-SEMANTICSIMILARITYDETAILSTABLE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TABLESAMPLE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TSEQUAL	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VIEW
-
-SEMANTICSIMILARITYTABLE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TEXTSIZE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UNION	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WAITFOR
-
-SESSION_USER	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;THEN	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UNIQUE	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN
-
-
-WHERE  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHILE    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WITH     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WITHIN     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WRITETEXT
+# SQL Reserved Keywords
+A list of all the special SQL keywords which should never be used to name columns, parameters nor objects can be found on the Microsoft website at this [link](https://docs.microsoft.com/en-us/sql/t-sql/language-elements/reserved-keywords-transact-sql?view=sql-server-2017).
 
 
 
@@ -561,4 +475,3 @@ Partition Processing	PP_DST
 Raw File Destination	RF_DST
 Recordset Destination	RS_DST
 SQL Server Destination	SS_DST
-
