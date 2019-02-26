@@ -11,6 +11,8 @@ This guide is a work in progress. Any suggestions or questions can be raised to 
 Note, the integrated Git version-control functionality within Visual Studio is not as comprehensive as Git.
 *e.g. cannot `git stash` your changes for instances where you have accidentally made changes directly on the `master` branch*
 
+You may prefer to use Git Bash to utilise the full version-control functionality as such. To do so, follow the instructions provided in this [link](http://nickberardi.com/adding-git-command-line-to-visual-studio/) together Git Bash working with Visual Studio.
+
 ***
 
 # Step-by-Step Guide
