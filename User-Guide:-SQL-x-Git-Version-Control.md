@@ -35,7 +35,7 @@ This guide assumes a working knowledge of the version-control system, [Git](http
 1. Choose a `Target` by clicking the right  and choose the name of the `.sln` project you want to track changes to. 
     - In this instance, we are choosing the `FARA.sln` project.
 
-1. In the top-left of the *SqlSchemaCompare* tab, click `Compare` to contrast the SQL objects in **[MA_AM_S_DEV]** against the SQL files in your project.
+1. In the top-left of the *SqlSchemaCompare* tab, click `Compare` to contrast the SQL objects in your database against the SQL files in your project.
     - Expect to see all your database objects being highlighted. This is normal.
 
 1. Click `Update` to transfer the database objects to your project files.
