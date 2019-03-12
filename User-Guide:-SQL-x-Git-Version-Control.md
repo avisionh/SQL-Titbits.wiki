@@ -29,6 +29,19 @@ This guide assumes a working knowledge of the version-control system, [Git](http
  ![Image002.jpg](/.attachments/Image002-9c8218ba-f3b0-48db-94fd-db4b7d0268f5.jpg)
 **Figure 2**
 
+## Basing your database objects for version-control
+1. Click on `Tools -> SQL Server -> New Schema Comparison...`. This opens a *SqlSchemaCompare* tab. Choose a `Source`and enter the relevant details to choose the `[MA_AM_S_DEV]` database. 
+
+1. Choose a `Target` by clicking the right  and choose the name of the `.sln` project you want to track changes to. 
+    - In this instance, we are choosing the `FARA.sln` project.
+
+1. In the top-left of the *SqlSchemaCompare* tab, click `Compare` to contrast the SQL objects in **[MA_AM_S_DEV]** against the SQL files in your project.
+    - Expect to see all your database objects being highlighted. This is normal.
+
+1. Click `Update` to transfer the database objects to your project files.
+
+1. Click on the `Home` white house icon at the top of **Team Explorer** pane, and select `Changes` to `git commit` your changes. Enter your commit message in the text box at the top of the pane and click `Commit`.
+
 ## Version-controlling SQL code
 1. Once you have cloned the relevant repository for the SQL code, click the `Home` white house icon at the top of the pane. This then takes you to the main area which you will use to access most **git** functionality such as `git fetch`, `git pull`, `git checkout -b <branch_name>`, `git add <file_name>`, `git commit -m "<message>` and `git push -u origin <branch_name>`. (*Figure 3*)
  ![Image003.jpg](/.attachments/Image003-82f10f36-3991-47dd-87a0-d2c8c898b68e.jpg)
